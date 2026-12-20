@@ -41,5 +41,52 @@ public class main_movies {
         }
         // the change in the original affected the movie in the cinema class because the one in the class
         // stores only the pointer to the original variable.
+
+        Screening screening1 = new Screening(movie1, "10:00", 5);
+        Screening screening2 = new Screening(movie1, "10:30");
+        Screening screening3 = new Screening(movie2, "11:00", 8);
+        cinema.addScreening(screening1);
+        cinema.addScreening(screening2);
+        cinema.addScreening(screening3);
+
+        screening1.reserveSeat(1);
+        System.out.println(screening1.reserveSeat(1));
+        System.out.println(screening2.reserveSeat(1));
+
+        System.out.println(screening2.reserveSeat(0));
+        System.out.println(screening2.reserveSeat(120));
+        System.out.println(screening2.cancelReservation(1));
+        System.out.println(screening2.cancelReservation(1));
+        System.out.println("there are: " + screening2.getAvailableSeats() + " seats left");
+
+        Screening tempScreening = cinema.findScreening(1);
+        tempScreening.toString();
+        tempScreening.printSeats();
+
+        screening1.getMovie().setDuration(123);
+        System.out.println(screening2.getMovie().getDuration());
+        System.out.println(cinema.findMovie(screening1.getMovie().getTitle()).getDuration());
+
+        cinema.removeMovie(movie1.getId());
+        cinema.findMovie(movie1.getTitle());
+        screening1.toString();
+        screening2.toString();
+
+        // the connection is: Screening is a Movie, because one Screening screens a certain movie,
+        // if you change the movie, then it's a screening of a different movie.
+        // one movie can be common to numerous of Screenings because the Screening's field
+        // movies only points at a movie that exist even without the Screening object.
+
+        // the connection is: Screening has a Seat, because the seats isn't something that describes
+        // the screening, the screening just have a few seats, they can be reserved, that can be empty,
+        // it's still the same screening.
+        // one seats at certain screening doesn't affect the seat with the same number at the other
+        // screening because they belong to different arrays with different pointers.
+
+        // it depends whether the movie was created in the call of the addMoive() function - it can be
+        // deleted by the garbage collector, if it was created and then added with the addMovie()
+        // function - it will not be deleted.
+
+        // the static counter id shows how many objects there are, final id locks it's changeability.
     }
 }

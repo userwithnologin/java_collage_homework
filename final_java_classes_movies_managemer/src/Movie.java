@@ -46,6 +46,8 @@ public class Movie {
         return genre;
     }
 
+    public int getId() { return id; }
+
     // Setters
     public Movie setDuration(int duration) {
         if (duration > 0) {

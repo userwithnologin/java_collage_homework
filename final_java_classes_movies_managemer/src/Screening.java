@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class Screening {
 
     // Fields
@@ -86,6 +88,12 @@ public class Screening {
         }
     }
 
-
-
+    @Override
+    public String toString() {
+        return "id=" + id +
+                ", movie: \"" + movie.getTitle() +
+                "\", screeningHour: '" + screeningHour +
+                "', seats available: " + this.getAvailableSeats() +
+                '/' + seats.length;
+    }
 }

@@ -4,6 +4,7 @@ public class Cinema {
     private String name;
     private Movie[] movies = new Movie[10];
     private int logicalSize;
+    private Screening[] screenings = new Screening[20];
 
     // Builders
 
@@ -53,5 +54,64 @@ public class Cinema {
             total += movie.getDuration();
         }
         return total / logicalSize;
+    }
+
+    public boolean addScreening(Screening screening){
+        if (findMovie(screening.getMovie().getTitle())==null){
+            return false;
+        }
+        if (findScreening(screening.getId())!=null){
+            return false;
+
+        }
+        for (int i = 0; i < screenings.length; i++) {
+            if (screenings[i]==null){
+                screenings[i] = new Screening(screening.getMovie(), screening.getStartTime(), screening.getAvailableSeats());
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public Screening findScreening(int id){
+        for (Screening screening : screenings){
+            if (screening.getId() == id){
+                return screening;
+            }
+        }
+        return null;
+    }
+
+    public void printScreenings(){
+        for (Screening screening : screenings){
+            if (screening==null){
+                return;
+            }
+            screening.toString();
+        }
+    }
+
+    public void printScreenings(Movie movie){
+        if (movie == null){
+            return;
+        }
+        for (Screening screening : screenings){
+            if (screening==null){
+                return;
+            }
+            if (screening.getMovie()==movie){
+                screening.toString();
+            }
+        }
+    }
+
+    public boolean removeMovie(int id){
+        for (int i = 0; i < movies.length; i++){
+            if (movies[i]!=null && movies[i].getId()==id){
+                movies[i] = null;
+                return true;
+            }
+        }
+        return false;
     }
 }
