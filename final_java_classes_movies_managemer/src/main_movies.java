@@ -1,5 +1,5 @@
 public class main_movies {
-    void main(){
+    public static void main(String[] args){
         Cinema cinema =  new Cinema();
         Movie movie1 = new Movie("Schindler's List", 375, Genre.HISTORICAL_DRAMA);
         Movie movie2 = new Movie("avengers ", 143, Genre.ACTION);
